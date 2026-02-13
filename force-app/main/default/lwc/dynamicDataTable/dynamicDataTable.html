@@ -1,0 +1,28 @@
+<template>
+    <!-- Card-like container -->
+    <div class="card-container slds-card slds-p-around_medium">
+        
+        <!-- Object name (passed and processed in JS) -->
+        <template if:true={objectLabel}>
+            <h3>{objectLabel}s</h3>
+        </template>
+
+        <!-- Data Table with Inline Editing -->
+        <lightning-datatable
+            key-field="key"
+            data={tableData}
+            columns={columns}
+            selected-rows={selectedRowKeys}
+            onrowselection={handleRowSelection}
+            onsave={handleSave} 
+            draft-values={draftValues} 
+        ></lightning-datatable>
+
+        <!-- Display the sum if the sumFieldName is provided -->
+        <template if:true={sumFieldName}>
+            <div class="sum-container">
+                <h4>Sum of {sumFieldLabel}: ${sum}</h4>
+            </div>
+        </template>
+    </div>
+</template>

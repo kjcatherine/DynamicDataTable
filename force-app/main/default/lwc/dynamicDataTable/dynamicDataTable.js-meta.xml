@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Dynamic Datatable</masterLabel>
+    <description>A dynamic datatable for Flow that accepts an Apex-Defined data structure, and perform dynamic sum calculation for a specific field.</description>
+    
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property 
+            name="records" 
+            type="String" 
+            label="Object Record Collection" 
+            role="inputOnly" 
+            description="JSON string of Object records to display in the table, Use the text variable used to capture the result of your Apex action"/>
+
+            <property 
+            name="objectApiName" 
+            type="String" 
+            label="Object API Name" 
+            role="inputOnly" 
+            description="Object API Name being displayed"/>
+           
+            <property 
+            name="sumFieldName" 
+            type="String" 
+            label="Sum Field" 
+            role="inputOnly" 
+            description="API name of the Object field to sum (e.g Amount_Due__c)"/>
+           
+            <!-- <property 
+            name="sumFieldLabel" 
+            type="String" 
+            label="Sum Field LABEL" 
+            role="inputOnly" 
+            description="Label of field to sum (e.g Amount Due)"/> -->
+            
+            
+            <property 
+            name="selectedRecords" 
+            role="outputOnly" 
+            type="String" 
+            label="Selected Ids" 
+            description="Don't Fill: Comma seperated list of Ids of selected rows"/>
+           
+            <property 
+            name="sum" 
+            role="outputOnly" 
+            type="String" 
+            label="Calculated Sum" 
+            description="Fill only output under Advanced: The sum calculated by the component, You can display this elsewhere in your flow" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
